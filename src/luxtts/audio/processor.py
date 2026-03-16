@@ -6,7 +6,7 @@ Ses temizleme, filtreleme ve ön işleme modülü.
 import numpy as np
 import soundfile as sf
 from pathlib import Path
-from typing import Tuple, Optional
+from typing import Optional, Union
 import noisereduce as nr
 from scipy import signal
 from scipy.io import wavfile
@@ -20,7 +20,7 @@ class AudioProcessor:
         self.sample_rate = sample_rate
         self.segment_length = segment_length
 
-    def load_audio(self, file_path: str):
+    def load_audio(self, file_path: str) -> tuple[np.ndarray, int]:
         """Ses dosyasını yükle."""
         try:
             sr, audio = wavfile.read(file_path)
