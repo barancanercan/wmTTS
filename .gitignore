@@ -193,3 +193,22 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# LuxTTS Project Specific
+temp/
+processed/
+output/
+recordings/
+*.wav
+*.mp3
+*.flac
+*.ogg
+models/
+checkpoints/
+*.pth
+*.onnx
+mcp_server.log
+
+# IDE
+.idea/
+.vscode/

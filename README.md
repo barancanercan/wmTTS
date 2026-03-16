@@ -1,151 +1,252 @@
-# LuxTTS
+# 🎙️ LuxTTS - Profesyonel Ses Eğitim Stüdyosu
+
 <p align="center">
-  <a href="https://huggingface.co/YatharthS/LuxTTS">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-FFD21E" alt="Hugging Face Model">
-  </a>
-  &nbsp;
-  <a href="https://huggingface.co/spaces/YatharthS/LuxTTS">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Space-blue" alt="Hugging Face Space">
-  </a>
-  &nbsp;
-  <a href="https://colab.research.google.com/drive/1cDaxtbSDLRmu6tRV_781Of_GSjHSo1Cu?usp=sharing">
-    <img src="https://img.shields.io/badge/Colab-Notebook-F9AB00?logo=googlecolab&logoColor=white" alt="Colab Notebook">
-  </a>
+  <img src="https://img.shields.io/badge/LuxTTS-v0.1.0-blue?style=for-the-badge&logo=python" alt="Version">
+  <img src="https://img.shields.io/badge/License-Apache--2.0-green?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-yellow?style=for-the-badge&logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Gradio-6.0-orange?style=for-the-badge" alt="Gradio">
 </p>
 
-LuxTTS is an lightweight zipvoice based text-to-speech model designed for high quality voice cloning and realistic generation at speeds exceeding 150x realtime.
+---
 
-https://github.com/user-attachments/assets/a3b57152-8d97-43ce-bd99-26dc9a145c29
+## 📝 Proje Hakkında
 
+LuxTTS, **profesyonel ses eğitimi ve TTS (Text-to-Speech) ses klonlama** için geliştirilmiş kapsamlı bir Python uygulamasıdır. LuxTTS modelini kullanarak sesinizi klonlayabilir ve herhangi bir metni kendi sesinizden okutabilirsiniz.
 
-### The main features are
-- Voice cloning: SOTA voice cloning on par with models 10x larger.
-- Clarity: Clear 48khz speech generation unlike most TTS models which are limited to 24khz.
-- Speed: Reaches speeds of 150x realtime on a single GPU and faster then realtime on CPU's as well.
-- Efficiency: Fits within 1gb vram meaning it can fit in any local gpu.
+### ✨ Özellikler
 
-## Usage
-You can try it locally, colab, or spaces.
+| Modül | Özellikler |
+|--------|-------------|
+| **🎙️ Ses Kaydı** | Mikrofon kaydı, dosya yükleme |
+| **🔧 Ses Temizleme** | Gürültü azaltma, nefes temizleme, normalizasyon, high-pass filtre, sessizlik kırpma |
+| **🔊 Ses Klonlama** | LuxTTS modeli ile 48kHz kalitesinde ses üretimi |
+| **📊 Ses Analizi** | SNR, RMS, Peak, dinamik aralık analizi |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1cDaxtbSDLRmu6tRV_781Of_GSjHSo1Cu?usp=sharing)
-[![Open in Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg)](https://huggingface.co/spaces/YatharthS/LuxTTS)
+---
 
-#### Simple installation:
+## 🏗️ Sistem Mimarisi
+
 ```
-git clone https://github.com/ysharma3501/LuxTTS.git
-cd LuxTTS
+┌─────────────────────────────────────────────────────────────────────┐
+│                        LUXTTS PIPELINE                              │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│   ┌──────────────┐      ┌──────────────┐      ┌──────────────┐    │
+│   │   SES GİRİŞ │ ───► │   TEMİZLEME  │ ───► │   KAYDET    │    │
+│   │  (Kayıt/Dosya)     │   Pipeline   │      │  Referans   │    │
+│   └──────────────┘      └──────────────┘      └──────────────┘    │
+│                                                     │               │
+│                                                     ▼               │
+│   ┌──────────────┐      ┌──────────────┐      ┌──────────────┐    │
+│   │    TTS       │ ◄──── │   REFERANS  │      │    OUTPUT   │    │
+│   │  Üretim      │       │    SES       │ ───► │   (.wav)    │    │
+│   └──────────────┘      └──────────────┘      └──────────────┘    │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🚀 Kurulum
+
+### Gereksinimler
+
+- Python 3.10+
+- NVIDIA GPU (TTS için önerilir, CPU destekli)
+- 8GB+ RAM
+- Mikrofon (ses kaydı için)
+
+### Adım Adım Kurulum
+
+```bash
+# Repoyu klonla
+git clone https://github.com/barancanercan/luxtts-ses-studyosu.git
+cd luxtts-ses-studyosu
+
+# Bağımlılıkları yükle
+pip install -e .
+
+# veya requirements.txt ile
 pip install -r requirements.txt
+
+# Linacodec kurulumu (zorunlu)
+pip install git+https://github.com/ysharma3501/LinaCodec.git
 ```
 
-#### Load model:
-```python
-from zipvoice.luxvoice import LuxTTS
+---
 
-# load model on GPU
-lux_tts = LuxTTS('YatharthS/LuxTTS', device='cuda')
+## 💻 Kullanım
 
-# load model on CPU
-# lux_tts = LuxTTS('YatharthS/LuxTTS', device='cpu', threads=2)
+### 1. GUI Arayüzü (Önerilen)
 
-# load model on MPS for macs
-# lux_tts = LuxTTS('YatharthS/LuxTTS', device='mps')
+```bash
+luxtts gui
 ```
 
-#### Simple inference
-```python
-import soundfile as sf
-from IPython.display import Audio
+Tarayıcıda `http://localhost:7861` adresinden arayüze erişebilirsiniz.
 
-text = "Hey, what's up? I'm feeling really great if you ask me honestly!"
+### 2. CLI Komutları
 
-## change this to your reference file path, can be wav/mp3
-prompt_audio = 'audio_file.wav'
+```bash
+# Ses cihazlarını listele
+luxtts devices
 
-## encode audio(takes 10s to init because of librosa first time)
-encoded_prompt = lux_tts.encode_prompt(prompt_audio, rms=0.01)
+# Ses kaydı yap (30 saniye)
+luxtts record -d 30 -o recordings/voice.wav
 
-## generate speech
-final_wav = lux_tts.generate_speech(text, encoded_prompt, num_steps=4)
+# Ses dosyasını işle
+luxtts process -i recordings/voice.wav -o processed/clean_voice.wav
 
-## save audio
-final_wav = final_wav.numpy().squeeze()
-sf.write('output.wav', final_wav, 48000)
+# Ses analizi
+luxtts analyze -i processed/clean_voice.wav
 
-## display speech
-if display is not None:
-  display(Audio(final_wav, rate=48000))
+# Metinden ses üret
+luxtts tts -t "Merhaba dünya!" -p processed/clean_voice.wav -o output/result.wav
 ```
 
-#### Inference with sampling params:
-```python
-import soundfile as sf
-from IPython.display import Audio
+---
 
-text = "Hey, what's up? I'm feeling really great if you ask me honestly!"
+## 📖 Pipeline Kullanımı
 
-## change this to your reference file path, can be wav/mp3
-prompt_audio = 'audio_file.wav'
+### Aşama 1: Ses Kaydı & Temizleme
 
-rms = 0.01 ## higher makes it sound louder(0.01 or so recommended)
-t_shift = 0.9 ## sampling param, higher can sound better but worse WER
-num_steps = 4 ## sampling param, higher sounds better but takes longer(3-4 is best for efficiency)
-speed = 1.0 ## sampling param, controls speed of audio(lower=slower)
-return_smooth = False ## sampling param, makes it sound smoother possibly but less cleaner
-ref_duration = 5 ## Setting it lower can speedup inference, set to 1000 if you find artifacts.
+1. **Ses Kaynağı:**
+   - Dosya yükle (wav/mp3/flac)
+   - Mikrofondan kayıt yap
+   - Mevcut temiz sesinizi yükleyin
 
-## encode audio(takes 10s to init because of librosa first time)
-encoded_prompt = lux_tts.encode_prompt(prompt_audio, duration=ref_duration, rms=rms)
+2. **Temizleme Seçenekleri:**
+   - ✅ Gürültü Azaltma - Arka plan gürültüsünü temizler
+   - ✅ Nefes Temizleme - Nefes seslerini kaldırır
+   - ✅ Normalizasyon - Ses seviyesini -3dB'ye normalize eder
+   - ✅ High-Pass Filtre - 300Hz altındaki frekansları keser
+   - ✅ Sessizlik Kırpma - Baştaki/sondaki sessizlikleri kaldırır
 
-## generate speech
-final_wav = lux_tts.generate_speech(text, encoded_prompt, num_steps=num_steps, t_shift=t_shift, speed=speed, return_smooth=return_smooth)
+3. **Referans Kaydet:** Temizlenmiş sesi referans olarak kaydedin
 
-## save audio
-final_wav = final_wav.numpy().squeeze()
-sf.write('output.wav', final_wav, 48000)
+### Aşama 2: Ses Klonlama
 
-## display speech
-if display is not None:
-  display(Audio(final_wav, rate=48000))
+1. **Referans Ses:** En az 3 saniyelik temiz ses
+2. **Metin Girin:** Üretmek istediğiniz metin
+3. **Ayarlar:**
+   - Kalite (Adım): 1-8 (daha yüksek = daha iyi)
+   - Ton (T-Shift): 0.1-2.0
+   - Hız: 0.5-2.0
+
+---
+
+## ⚙️ Yapılandırma
+
+`.env` dosyası oluşturun:
+
+```bash
+# .env.example dosyasını kopyalayın
+cp .env.example .env
 ```
-## Tips
-- Please use at minimum a 3 second audio file for voice cloning.
-- You can use return_smooth = True if you hear metallic sounds.
-- Lower t_shift for less possible pronunciation errors but worse quality and vice versa.
 
-## Community
-- [Lux-TTS-Gradio](https://github.com/NidAll/LuxTTS-Gradio): A gradio app to use LuxTTS.
-- [OptiSpeech](https://github.com/ycharfi09/OptiClone): Clean UI app to use LuxTTS.
-- [LuxTTS-Comfyui](https://github.com/DragonDiffusionbyBoyo/BoyoLuxTTS-Comfyui.git): Nodes to use LuxTTS in comfyui.
+```env
+# Ses Ayarları
+SAMPLE_RATE=48000
+DEFAULT_VOICE=en-US-AriaNeural
 
-Thanks to all community contributions!
+# İşleme Ayarları
+NOISE_REDUCTION=true
+REMOVE_BREATHS=true
+NORMALIZE_AUDIO=true
+HIGH_PASS_FILTER=true
+TRIM_SILENCE=true
 
-## Info
+# TTS Ayarları
+DEVICE=cuda
+NUM_STEPS=4
+T_SHIFT=0.9
+SPEED=1.0
+```
 
-Q: How is this different from ZipVoice?
+---
 
-A: LuxTTS uses the same architecture but distilled to 4 steps with an improved sampling technique. It also uses a custom 48khz vocoder instead of the default 24khz version.
+## 📁 Proje Yapısı
 
-Q: Can it be even faster?
+```
+luxtts/
+├── src/
+│   └── luxtts/
+│       ├── audio/          # Ses işleme modülleri
+│       │   ├── processor.py    # Ses temizleme
+│       │   └── recorder.py    # Ses kaydı
+│       ├── tts/            # TTS motoru
+│       │   └── engine.py
+│       ├── gui/            # Gradio arayüzü
+│       │   └── app.py
+│       ├── cli.py          # Komut satırı
+│       └── __init__.py
+├── zipvoice/              # LuxTTS modeli
+├── tests/                 # Testler
+├── docs/                  # Dokümantasyon
+├── .env.example
+├── pyproject.toml
+└── README.md
+```
 
-A: Yes, currently it uses float32. Float16 should be significantly faster(almost 2x).
+---
 
-## Roadmap
+## 🔧 Geliştirme
 
-- [x] Release model and code
-- [x] Huggingface spaces demo
-- [x] Release MPS support (thanks to @builtbybasit)
-- [ ] Release LuxTTS v1.5
-- [ ] Release code for float16 inference
+### Test Çalıştırma
 
-## Acknowledgments
+```bash
+pytest tests/
+```
 
-- [ZipVoice](https://github.com/k2-fsa/ZipVoice) for their excellent code and model.
-- [Vocos](https://github.com/gemelo-ai/vocos.git) for their great vocoder.
-  
-## Final Notes
+### Lint Kontrolü
 
-The model and code are licensed under the Apache-2.0 license. See LICENSE for details.
+```bash
+ruff check src/
+mypy src/
+```
 
-Stars/Likes would be appreciated, thank you.
+---
 
-Email: yatharthsharma350@gmail.com
+## 📋 Gereksinimler
+
+Ana bağımlılıklar:
+
+- `torch>=2.0.0`
+- `gradio>=6.0.0`
+- `librosa>=0.10.0`
+- `noisereduce>=3.0.0`
+- `scipy>=1.11.0`
+- `soundfile>=0.12.0`
+- `sounddevice>=0.4.0`
+
+Tam liste için `requirements.txt` dosyasına bakın.
+
+---
+
+## 🤝 Katkıda Bulunma
+
+1. Fork edin
+2. Branch oluşturun (`git checkout -b feature/ozellik`)
+3. Değişiklikleri commit edin (`git commit -m 'Yeni özellik eklendi'`)
+4. Push edin (`git push origin feature/ozellik`)
+5. Pull Request oluşturun
+
+---
+
+## 📄 Lisans
+
+Apache License 2.0 - Detaylar için `LICENSE` dosyasına bakın.
+
+---
+
+## 🙏 Teşekkürler
+
+- [ysharma3501/LuxTTS](https://github.com/ysharma3501/LuxTTS) - TTS Modeli
+- [ZipVoice](https://github.com/k2-fsa/ZipVoice) - Mimari
+- [Vocos](https://github.com/gemelo-ai/vocos.git) - Vocoder
+
+---
+
+<p align="center">
+  ⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
+</p>

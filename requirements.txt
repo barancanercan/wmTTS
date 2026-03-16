@@ -23,3 +23,9 @@ jieba
 piper_phonemize
 pypinyin
 setuptools<81
+
+# Ses işleme
+sounddevice>=0.4.0
+noisereduce>=3.0.0
+scipy>=1.11.0
+soundfile>=0.12.0
