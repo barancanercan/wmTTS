@@ -1,252 +1,222 @@
-# 🎙️ LuxTTS - Profesyonel Ses Eğitim Stüdyosu
+# 🎙️ wmTTS - Profesyonel Ses Studyosu
 
 <p align="center">
-  <img src="https://img.shields.io/badge/LuxTTS-v0.1.0-blue?style=for-the-badge&logo=python" alt="Version">
+  <img src="https://img.shields.io/badge/wmTTS-v1.0.0-blue?style=for-the-badge&logo=python" alt="Version">
   <img src="https://img.shields.io/badge/License-Apache--2.0-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Python-3.10%2B-yellow?style=for-the-badge&logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/Gradio-6.0-orange?style=for-the-badge" alt="Gradio">
+  <img src="https://img.shields.io/badge/Streamlit-Cloud-red?style=for-the-badge&logo=streamlit" alt="Streamlit">
+</p>
+
+<p align="center">
+  <b>Ses Kaydi | DeepFilterNet Temizleme | XTTS v2 Klonlama</b>
 </p>
 
 ---
 
-## 📝 Proje Hakkında
+## 🌟 Ozellikler
 
-LuxTTS, **profesyonel ses eğitimi ve TTS (Text-to-Speech) ses klonlama** için geliştirilmiş kapsamlı bir Python uygulamasıdır. LuxTTS modelini kullanarak sesinizi klonlayabilir ve herhangi bir metni kendi sesinizden okutabilirsiniz.
-
-### ✨ Özellikler
-
-| Modül | Özellikler |
-|--------|-------------|
-| **🎙️ Ses Kaydı** | Mikrofon kaydı, dosya yükleme |
-| **🔧 Ses Temizleme** | Gürültü azaltma, nefes temizleme, normalizasyon, high-pass filtre, sessizlik kırpma |
-| **🔊 Ses Klonlama** | LuxTTS modeli ile 48kHz kalitesinde ses üretimi |
-| **📊 Ses Analizi** | SNR, RMS, Peak, dinamik aralık analizi |
+| Ozellik | Aciklama |
+|---------|----------|
+| 🎤 **Ses Kaydi** | Tarayici uzerinden mikrofon kaydi veya dosya yukleme |
+| 🧹 **AI Temizleme** | DeepFilterNet ile profesyonel gurultu temizleme |
+| 🔊 **Ses Klonlama** | XTTS v2 ile 17 dilde ses klonlama |
+| ☁️ **Cloud Ready** | Streamlit Cloud'a tek tikla deploy |
+| 🌍 **17 Dil** | Turkce, Ingilizce, Almanca, Fransizca ve daha fazlasi |
 
 ---
 
-## 🏗️ Sistem Mimarisi
+## 🚀 Hizli Baslangic
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        LUXTTS PIPELINE                              │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│   ┌──────────────┐      ┌──────────────┐      ┌──────────────┐    │
-│   │   SES GİRİŞ │ ───► │   TEMİZLEME  │ ───► │   KAYDET    │    │
-│   │  (Kayıt/Dosya)     │   Pipeline   │      │  Referans   │    │
-│   └──────────────┘      └──────────────┘      └──────────────┘    │
-│                                                     │               │
-│                                                     ▼               │
-│   ┌──────────────┐      ┌──────────────┐      ┌──────────────┐    │
-│   │    TTS       │ ◄──── │   REFERANS  │      │    OUTPUT   │    │
-│   │  Üretim      │       │    SES       │ ───► │   (.wav)    │    │
-│   └──────────────┘      └──────────────┘      └──────────────┘    │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-```
+### Online Demo (Streamlit Cloud)
 
----
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://wmtts.streamlit.app)
 
-## 🚀 Kurulum
-
-### Gereksinimler
-
-- Python 3.10+
-- NVIDIA GPU (TTS için önerilir, CPU destekli)
-- 8GB+ RAM
-- Mikrofon (ses kaydı için)
-
-### Adım Adım Kurulum
+### Lokal Kurulum
 
 ```bash
 # Repoyu klonla
-git clone https://github.com/barancanercan/luxtts-ses-studyosu.git
-cd luxtts-ses-studyosu
+git clone https://github.com/username/wmtts.git
+cd wmtts
 
-# Bağımlılıkları yükle
-pip install -e .
-
-# veya requirements.txt ile
+# Bagimliliklari yukle
 pip install -r requirements.txt
 
-# Linacodec kurulumu (zorunlu)
-pip install git+https://github.com/ysharma3501/LinaCodec.git
+# Uygulamayi baslat
+streamlit run streamlit_app.py
+```
+
+Tarayicida `http://localhost:8501` adresinden erisebilirsiniz.
+
+---
+
+## 📖 Kullanim
+
+### 1️⃣ Ses Kaydet
+
+- **Mikrofon:** Tarayicidan dogrudan kayit
+- **Dosya:** WAV, MP3, FLAC yukleme (max 25MB)
+
+### 2️⃣ Ses Temizle
+
+- **DeepFilterNet:** AI tabanli gurultu temizleme
+- **De-essing:** Sert 's' seslerini yumusatma
+- **Compression:** Dinamik aralik kontrolu
+- **Normalizasyon:** -3dB hedef seviye
+
+### 3️⃣ Ses Klonla (XTTS v2)
+
+- **Referans Ses:** Temizlenmis 10-30 saniyelik kayit
+- **Metin:** Soyletmek istediginiz metin (max 500 karakter)
+- **Dil:** 17 dil destegi
+
+---
+
+## 🌍 Desteklenen Diller
+
+| Dil | Kod | Dil | Kod |
+|-----|-----|-----|-----|
+| 🇹🇷 Turkce | `tr` | 🇬🇧 English | `en` |
+| 🇩🇪 Deutsch | `de` | 🇫🇷 Francais | `fr` |
+| 🇪🇸 Espanol | `es` | 🇮🇹 Italiano | `it` |
+| 🇵🇹 Portugues | `pt` | 🇵🇱 Polski | `pl` |
+| 🇷🇺 Russki | `ru` | 🇳🇱 Nederlands | `nl` |
+| 🇨🇿 Cestina | `cs` | 🇸🇦 Arabca | `ar` |
+| 🇨🇳 Zhongwen | `zh-cn` | 🇯🇵 Nihongo | `ja` |
+| 🇭🇺 Magyar | `hu` | 🇰🇷 Hangugeo | `ko` |
+| 🇮🇳 Hindi | `hi` | | |
+
+---
+
+## ☁️ Streamlit Cloud Deploy
+
+### 1. GitHub'a Push
+
+```bash
+git add .
+git commit -m "wmTTS v1.0"
+git push origin main
+```
+
+### 2. Streamlit Cloud
+
+1. [share.streamlit.io](https://share.streamlit.io) adresine git
+2. GitHub reposunu sec
+3. Main file: `streamlit_app.py`
+4. Deploy!
+
+### 3. Secrets (Opsiyonel)
+
+HuggingFace API rate limit icin:
+
+```toml
+# Settings > Secrets
+HF_TOKEN = "hf_xxxxxxxxxxxxx"
 ```
 
 ---
 
-## 💻 Kullanım
+## 🏗️ Proje Yapisi
 
-### 1. GUI Arayüzü (Önerilen)
-
-```bash
-luxtts gui
+```
+wmtts/
+├── streamlit_app.py        # Ana sayfa
+├── pages/
+│   ├── 1_🎤_Kaydet.py      # Ses kayit sayfasi
+│   ├── 2_🧹_Temizle.py     # Temizleme sayfasi
+│   └── 3_🔊_Klonla.py      # Klonlama sayfasi
+├── .streamlit/
+│   └── config.toml         # Tema ayarlari
+├── src/wmtts/              # Python modulleri
+│   ├── audio/              # Ses isleme
+│   └── tts/                # XTTS engine
+├── requirements.txt        # Bagimliliklar
+├── requirements-cloud.txt  # Cloud optimize
+└── packages.txt            # Sistem paketleri
 ```
 
-Tarayıcıda `http://localhost:7861` adresinden arayüze erişebilirsiniz.
+---
 
-### 2. CLI Komutları
+## 🔧 CLI Kullanimi
 
 ```bash
-# Ses cihazlarını listele
-luxtts devices
+# Streamlit GUI'yi baslat
+wmtts gui
 
-# Ses kaydı yap (30 saniye)
-luxtts record -d 30 -o recordings/voice.wav
+# Ses kaydi (30 saniye)
+wmtts record -d 30 -o recording.wav
 
-# Ses dosyasını işle
-luxtts process -i recordings/voice.wav -o processed/clean_voice.wav
+# Ses temizle
+wmtts process -i recording.wav -o clean.wav
 
 # Ses analizi
-luxtts analyze -i processed/clean_voice.wav
+wmtts analyze -i clean.wav
 
-# Metinden ses üret
-luxtts tts -t "Merhaba dünya!" -p processed/clean_voice.wav -o output/result.wav
+# TTS uret
+wmtts tts -t "Merhaba dunya!" -p clean.wav -o output.wav -l tr
+
+# Ses cihazlarini listele
+wmtts devices
 ```
 
 ---
 
-## 📖 Pipeline Kullanımı
+## ⚙️ Teknik Detaylar
 
-### Aşama 1: Ses Kaydı & Temizleme
+### XTTS API
 
-1. **Ses Kaynağı:**
-   - Dosya yükle (wav/mp3/flac)
-   - Mikrofondan kayıt yap
-   - Mevcut temiz sesinizi yükleyin
+wmTTS, XTTS v2 icin iki farkli backend destekler:
 
-2. **Temizleme Seçenekleri:**
-   - ✅ Gürültü Azaltma - Arka plan gürültüsünü temizler
-   - ✅ Nefes Temizleme - Nefes seslerini kaldırır
-   - ✅ Normalizasyon - Ses seviyesini -3dB'ye normalize eder
-   - ✅ High-Pass Filtre - 300Hz altındaki frekansları keser
-   - ✅ Sessizlik Kırpma - Baştaki/sondaki sessizlikleri kaldırır
+1. **HuggingFace Spaces API** (varsayilan)
+   - Cloud deploy icin ideal
+   - `gradio_client` ile baglanir
+   - Rate limit olabilir
 
-3. **Referans Kaydet:** Temizlenmiş sesi referans olarak kaydedin
+2. **Docker (Lokal)**
+   - GPU destegi
+   - Hizli uretim
+   - `docker-compose up -d` ile baslat
 
-### Aşama 2: Ses Klonlama
+### DeepFilterNet
 
-1. **Referans Ses:** En az 3 saniyelik temiz ses
-2. **Metin Girin:** Üretmek istediğiniz metin
-3. **Ayarlar:**
-   - Kalite (Adım): 1-8 (daha yüksek = daha iyi)
-   - Ton (T-Shift): 0.1-2.0
-   - Hız: 0.5-2.0
-
----
-
-## ⚙️ Yapılandırma
-
-`.env` dosyası oluşturun:
-
-```bash
-# .env.example dosyasını kopyalayın
-cp .env.example .env
-```
-
-```env
-# Ses Ayarları
-SAMPLE_RATE=48000
-DEFAULT_VOICE=en-US-AriaNeural
-
-# İşleme Ayarları
-NOISE_REDUCTION=true
-REMOVE_BREATHS=true
-NORMALIZE_AUDIO=true
-HIGH_PASS_FILTER=true
-TRIM_SILENCE=true
-
-# TTS Ayarları
-DEVICE=cuda
-NUM_STEPS=4
-T_SHIFT=0.9
-SPEED=1.0
-```
-
----
-
-## 📁 Proje Yapısı
-
-```
-luxtts/
-├── src/
-│   └── luxtts/
-│       ├── audio/          # Ses işleme modülleri
-│       │   ├── processor.py    # Ses temizleme
-│       │   └── recorder.py    # Ses kaydı
-│       ├── tts/            # TTS motoru
-│       │   └── engine.py
-│       ├── gui/            # Gradio arayüzü
-│       │   └── app.py
-│       ├── cli.py          # Komut satırı
-│       └── __init__.py
-├── zipvoice/              # LuxTTS modeli
-├── tests/                 # Testler
-├── docs/                  # Dokümantasyon
-├── .env.example
-├── pyproject.toml
-└── README.md
-```
-
----
-
-## 🔧 Geliştirme
-
-### Test Çalıştırma
-
-```bash
-pytest tests/
-```
-
-### Lint Kontrolü
-
-```bash
-ruff check src/
-mypy src/
-```
+- CPU modunda calisir (cloud uyumlu)
+- 48kHz ornekleme hizi
+- Gercek zamanli gurultu azaltma
 
 ---
 
 ## 📋 Gereksinimler
 
-Ana bağımlılıklar:
-
-- `torch>=2.0.0`
-- `gradio>=6.0.0`
-- `librosa>=0.10.0`
-- `noisereduce>=3.0.0`
-- `scipy>=1.11.0`
-- `soundfile>=0.12.0`
-- `sounddevice>=0.4.0`
-
-Tam liste için `requirements.txt` dosyasına bakın.
+- Python 3.10+
+- 2GB+ RAM
+- Mikrofon (kayit icin)
+- Internet (XTTS API icin)
 
 ---
 
-## 🤝 Katkıda Bulunma
+## 🤝 Katkida Bulunma
 
 1. Fork edin
-2. Branch oluşturun (`git checkout -b feature/ozellik`)
-3. Değişiklikleri commit edin (`git commit -m 'Yeni özellik eklendi'`)
-4. Push edin (`git push origin feature/ozellik`)
-5. Pull Request oluşturun
+2. Branch olusturun (`git checkout -b feature/yeni-ozellik`)
+3. Commit edin (`git commit -m 'Yeni ozellik eklendi'`)
+4. Push edin (`git push origin feature/yeni-ozellik`)
+5. Pull Request olusturun
 
 ---
 
 ## 📄 Lisans
 
-Apache License 2.0 - Detaylar için `LICENSE` dosyasına bakın.
+Apache License 2.0 - Detaylar icin `LICENSE` dosyasina bakin.
 
 ---
 
-## 🙏 Teşekkürler
+## 🙏 Tesekkurler
 
-- [ysharma3501/LuxTTS](https://github.com/ysharma3501/LuxTTS) - TTS Modeli
-- [ZipVoice](https://github.com/k2-fsa/ZipVoice) - Mimari
-- [Vocos](https://github.com/gemelo-ai/vocos.git) - Vocoder
+- [Coqui XTTS](https://github.com/coqui-ai/TTS) - Ses klonlama modeli
+- [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) - AI gurultu temizleme
+- [Streamlit](https://streamlit.io) - Web arayuzu
 
 ---
 
 <p align="center">
-  ⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
+  ⭐ Projeyi begendiyseniz yildiz vermeyi unutmayin!
 </p>

@@ -1,6 +1,6 @@
-"""LuxTTS - Ses Eğitim Stüdyosu CLI"""
+"""wmTTS - Ses Studyosu CLI"""
 
-from luxtts.cli import main
+from wmtts.cli import main
 
 if __name__ == "__main__":
     main()

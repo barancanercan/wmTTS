@@ -194,7 +194,7 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# LuxTTS Project Specific
+# wmTTS Project Specific
 temp/
 processed/
 output/
